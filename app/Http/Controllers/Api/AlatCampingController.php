@@ -1,49 +1,78 @@
 <?php
 
-namespace App\Http\Controllers\Api;
+namespace app\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Models\AlatCamping;
 use Illuminate\Http\Request;
 
 class AlatCampingController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        //
+        return response()->json([
+            'success' => true,
+            'message' => 'Daftar alat camping berhasil diambil',
+            'data' => AlatCamping::all()
+        ]);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'nama_alat' => 'required|string|max:255',
+            'kategori' => 'required|string|max:100',
+            'stok' => 'required|integer|min:0',
+            'harga_sewa' => 'required|numeric|min:0',
+        ]);
+
+        $alat = AlatCamping::create($validated);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Alat camping berhasil ditambahkan',
+            'data' => $alat
+        ], 201);
     }
 
-    /**
-     * Display the specified resource.
-     */
     public function show(string $id)
     {
-        //
+        $alat = AlatCamping::findOrFail($id);
+
+        return response()->json([
+            'success' => true,
+            'data' => $alat
+        ]);
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(Request $request, string $id)
     {
-        //
+        $alat = AlatCamping::findOrFail($id);
+
+        $validated = $request->validate([
+            'nama_alat' => 'sometimes|required|string|max:255',
+            'kategori' => 'sometimes|required|string|max:100',
+            'stok' => 'sometimes|required|integer|min:0',
+            'harga_sewa' => 'sometimes|required|numeric|min:0',
+        ]);
+
+        $alat->update($validated);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Alat camping berhasil diperbarui',
+            'data' => $alat
+        ]);
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(string $id)
     {
-        //
+        $alat = AlatCamping::findOrFail($id);
+        $alat->delete();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Alat camping berhasil dihapus'
+        ]);
     }
 }
