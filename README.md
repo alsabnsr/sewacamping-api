@@ -1,58 +1,274 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# CampRent API
+### REST API Sistem Penyewaan Alat Camping
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## 1. Deskripsi Proyek
 
-## About Laravel
+CampRent API merupakan aplikasi berbasis REST API yang digunakan untuk mengelola sistem penyewaan alat camping. API ini dibangun menggunakan Laravel dan MySQL sebagai database.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Aplikasi ini menyediakan fitur pengelolaan data pelanggan, alat camping, transaksi penyewaan, serta detail barang yang disewa.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 2. Teknologi yang Digunakan
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- PHP 8.3
+- Laravel 13
+- MySQL
+- Composer
+- Postman untuk pengujian API
 
-## Learning Laravel
+## 3. Fitur Utama
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+1. **Manajemen Pelanggan**
+   - Menampilkan seluruh data pelanggan.
+   - Menambahkan pelanggan.
+   - Melihat detail pelanggan.
+   - Memperbarui data pelanggan.
+   - Menghapus pelanggan.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+2. **Manajemen Alat Camping**
+   - Menampilkan seluruh alat camping.
+   - Menambahkan alat camping.
+   - Melihat detail alat camping.
+   - Memperbarui data alat camping.
+   - Menghapus alat camping.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+3. **Manajemen Penyewaan**
+   - Membuat transaksi penyewaan.
+   - Melihat daftar penyewaan.
+   - Melihat detail transaksi penyewaan.
+   - Memperbarui transaksi.
+   - Menghapus transaksi.
 
-## Agentic Development
+4. **Manajemen Detail Penyewaan**
+   - Menambahkan barang ke transaksi penyewaan.
+   - Melihat detail barang yang disewa.
+   - Menghapus detail penyewaan.
+   - Menghitung subtotal dan total harga secara otomatis.
+   - Mengurangi stok alat camping ketika barang disewa dan mengembalikannya ketika detail penyewaan dihapus.
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## 4. Struktur Database
+
+Database yang digunakan bernama `camprent_db` dan memiliki empat tabel utama:
+
+| Tabel | Fungsi |
+|---|---|
+| `pelanggans` | Menyimpan data pelanggan |
+| `alat_campings` | Menyimpan data alat camping |
+| `penyewaans` | Menyimpan transaksi penyewaan |
+| `detail_penyewaans` | Menyimpan rincian barang dalam transaksi |
+
+### Relasi Antar Tabel
+
+- Pelanggan memiliki banyak penyewaan.
+- Penyewaan dimiliki oleh satu pelanggan.
+- Penyewaan memiliki banyak detail penyewaan.
+- Detail penyewaan terhubung dengan satu alat camping.
+- Alat camping dapat muncul pada banyak detail penyewaan.
+
+## 5. Instalasi dan Konfigurasi
+
+### A. Persyaratan
+
+Pastikan perangkat sudah memiliki:
+- PHP 8.3 atau versi yang kompatibel.
+- Composer.
+- MySQL.
+- Laragon atau lingkungan server PHP lainnya.
+
+### B. Instalasi Project
+
+Clone repository atau buka folder project, kemudian jalankan:
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+composer install
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Salin file `.env.example` menjadi `.env`, kemudian buat application key:
 
-## Contributing
+```bash
+php artisan key:generate
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### C. Konfigurasi Database
 
-## Code of Conduct
+Buat database bernama `camprent_db`, kemudian sesuaikan konfigurasi pada file `.env`:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=camprent_db
+DB_USERNAME=root
+DB_PASSWORD=
+```
 
-## Security Vulnerabilities
+Sesuaikan username dan password dengan konfigurasi MySQL masing-masing.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### D. Migrasi Database
 
-## License
+Jalankan perintah berikut:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```bash
+php artisan migrate
+```
+
+### E. Menjalankan Server
+
+```bash
+php artisan serve
+```
+
+Secara default, aplikasi dapat diakses melalui:
+
+```text
+http://127.0.0.1:8000
+```
+
+Base URL API:
+
+```text
+http://127.0.0.1:8000/api
+```
+
+## 6. Dokumentasi Endpoint API
+
+Seluruh endpoint menggunakan prefix `/api`.
+
+### A. Pelanggan
+
+| Method | Endpoint | Fungsi |
+|---|---|---|
+| GET | `/api/pelanggan` | Menampilkan semua pelanggan |
+| POST | `/api/pelanggan` | Menambahkan pelanggan |
+| GET | `/api/pelanggan/{id}` | Melihat detail pelanggan |
+| PUT/PATCH | `/api/pelanggan/{id}` | Memperbarui pelanggan |
+| DELETE | `/api/pelanggan/{id}` | Menghapus pelanggan |
+
+**Contoh JSON untuk POST:**
+
+```json
+{
+  "nama": "Budi Santoso",
+  "no_hp": "081234567890",
+  "alamat": "Bandung"
+}
+```
+
+### B. Alat Camping
+
+| Method | Endpoint | Fungsi |
+|---|---|---|
+| GET | `/api/alat-camping` | Menampilkan semua alat |
+| POST | `/api/alat-camping` | Menambahkan alat |
+| GET | `/api/alat-camping/{id}` | Melihat detail alat |
+| PUT/PATCH | `/api/alat-camping/{id}` | Memperbarui alat |
+| DELETE | `/api/alat-camping/{id}` | Menghapus alat |
+
+**Contoh JSON untuk POST:**
+
+```json
+{
+  "nama_alat": "Tenda Dome 4 Orang",
+  "kategori": "Tenda",
+  "stok": 10,
+  "harga_sewa": 50000
+}
+```
+
+### C. Penyewaan
+
+| Method | Endpoint | Fungsi |
+|---|---|---|
+| GET | `/api/penyewaan` | Menampilkan semua penyewaan |
+| POST | `/api/penyewaan` | Membuat penyewaan |
+| GET | `/api/penyewaan/{id}` | Melihat detail penyewaan |
+| PUT/PATCH | `/api/penyewaan/{id}` | Memperbarui penyewaan |
+| DELETE | `/api/penyewaan/{id}` | Menghapus penyewaan |
+
+**Contoh JSON untuk POST:**
+
+```json
+{
+  "pelanggan_id": 1,
+  "tanggal_sewa": "2026-12-07",
+  "tanggal_kembali": "2026-12-09",
+  "status": "menunggu"
+}
+```
+
+Pilihan status penyewaan:
+- `menunggu`
+- `disewa`
+- `selesai`
+- `dibatalkan`
+
+### D. Detail Penyewaan
+
+| Method | Endpoint | Fungsi |
+|---|---|---|
+| GET | `/api/detail-penyewaan` | Menampilkan semua detail penyewaan |
+| POST | `/api/detail-penyewaan` | Menambahkan detail penyewaan |
+| GET | `/api/detail-penyewaan/{id}` | Melihat detail penyewaan |
+| PUT/PATCH | `/api/detail-penyewaan/{id}` | Endpoint pembaruan detail |
+| DELETE | `/api/detail-penyewaan/{id}` | Menghapus detail penyewaan |
+
+**Contoh JSON untuk POST:**
+
+```json
+{
+  "penyewaan_id": 4,
+  "alat_camping_id": 1,
+  "jumlah": 2
+}
+```
+
+Ketika detail penyewaan ditambahkan, sistem akan mengambil harga alat camping, menghitung subtotal, mengurangi stok alat, dan memperbarui total harga transaksi.
+
+Catatan: Perubahan jumlah pada detail penyewaan belum didukung. Jika jumlah ingin diubah, hapus detail tersebut dan tambahkan kembali dengan jumlah yang baru.
+
+## 7. Pengujian API
+
+Pengujian dilakukan menggunakan Postman dengan metode HTTP seperti GET dan POST.
+
+Beberapa pengujian yang telah dilakukan:
+
+| Pengujian | Hasil |
+|---|---|
+| Menambahkan pelanggan | Berhasil |
+| Menampilkan data pelanggan | Berhasil |
+| Menambahkan alat camping | Berhasil |
+| Membuat transaksi penyewaan | Berhasil |
+| Menambahkan detail penyewaan | Berhasil |
+| Menghitung subtotal | Berhasil |
+| Memperbarui total harga transaksi | Berhasil |
+| Mengurangi stok alat camping | Berhasil |
+| Menampilkan detail transaksi beserta relasinya | Berhasil |
+
+### Contoh Hasil Pengujian Transaksi
+
+Data pengujian:
+- Pelanggan: Budi Santoso
+- Alat: Tenda Dome 4 Orang
+- Harga sewa: Rp50.000
+- Jumlah: 2 unit
+
+Hasil perhitungan:
+
+```text
+Subtotal = Harga Sewa × Jumlah
+Subtotal = 50.000 × 2
+Subtotal = Rp100.000
+```
+
+Stok alat camping:
+
+```text
+Stok awal = 10
+Jumlah disewa = 2
+Stok akhir = 8
+```
+
+Hasil pengujian menunjukkan bahwa sistem berhasil menghitung total harga sebesar Rp100.000 dan mengurangi stok alat camping dari 10 menjadi 8 unit.
+
+## 8. Penutup
+
+CampRent API merupakan implementasi REST API sederhana untuk sistem penyewaan alat camping menggunakan Laravel dan MySQL. Aplikasi ini menyediakan pengelolaan data pelanggan, alat camping, transaksi penyewaan, serta detail barang yang disewa. Melalui pengujian menggunakan Postman, fitur utama API telah berhasil dijalankan sesuai dengan kebutuhan sistem.

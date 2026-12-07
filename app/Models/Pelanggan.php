@@ -1,6 +1,6 @@
 <?php
 
-namespace app\Models;
+namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -10,7 +10,7 @@ class Pelanggan extends Model
     protected $fillable = [
         'nama',
         'no_hp',
-        'alamat',
+        'alamat'
     ];
 
     public function penyewaans(): HasMany
